@@ -41,4 +41,13 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    // Retrofit e Gson (para comunicar com a API DummyJSON)
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+// Glide (para carregar as imagens dos produtos)
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
+// Lifecycle (para fazer pedidos à API em segundo plano sem bloquear o ecrã)
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
 }
