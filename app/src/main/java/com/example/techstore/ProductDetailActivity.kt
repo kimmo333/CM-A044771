@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.bumptech.glide.Glide
 import com.example.techstore.model.Product
+import com.example.techstore.storage.FavoritesManager
 
 class ProductDetailActivity : AppCompatActivity() {
 
@@ -51,8 +52,20 @@ class ProductDetailActivity : AppCompatActivity() {
                 Toast.makeText(this, "${product.title} adicionado ao carrinho!", Toast.LENGTH_SHORT).show()
             }
 
+            val favoritesManager = FavoritesManager(this)
+
+            fun updateFavoriteButton(isFav: Boolean) {
+                btnFavorite.text = if (isFav) "Remover dos Favoritos" else "Adicionar aos Favoritos"
+            }
+
+            // Verifica logo ao abrir o ecrã se o produto já estava guardado
+            updateFavoriteButton(favoritesManager.isFavorite(product.id))
+
             btnFavorite.setOnClickListener {
-                Toast.makeText(this, "${product.title} marcado como favorito!", Toast.LENGTH_SHORT).show()
+                val isNowFavorite = favoritesManager.toggleFavorite(product.id)
+                updateFavoriteButton(isNowFavorite)
+                val msg = if (isNowFavorite) "Adicionado aos favoritos!" else "Removido dos favoritos!"
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
             }
         }
     }
