@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.techstore.adapter.ProductAdapter
 import com.example.techstore.network.RetrofitClient
 import kotlinx.coroutines.launch
+import android.content.Intent
 
 class MainActivity : AppCompatActivity() {
 
@@ -38,7 +39,9 @@ class MainActivity : AppCompatActivity() {
         val btnTablets = findViewById<Button>(R.id.btnTablets)
 
         adapter = ProductAdapter(emptyList()) { product ->
-            Toast.makeText(this, "Selecionado: ${product.title}", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, ProductDetailActivity::class.java)
+            intent.putExtra("PRODUCT", product)
+            startActivity(intent)
         }
 
         rvProducts.layoutManager = LinearLayoutManager(this)
